@@ -153,7 +153,7 @@ test('discarded submissions do not pass their selection to a queued prompt', asy
   assert.deepEqual(driver.snapshot('a'), defaultView)
 })
 
-test('host claim enables the first model prompt; end clears it without calling cancel', async t => {
+test('host claim enables the first model prompt; end clears it without calling cancel', async () => {
   const events = new Map(), cleanup = []
   const session = { id: 'a', header: {} }
   const agent = { id: session.id, session, status: 'running', inbox: { nextStep: [], nextTurn: [] }, cancel() { assert.fail('ending must not abort the model') } }
