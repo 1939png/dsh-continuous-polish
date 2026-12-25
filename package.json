@@ -1,0 +1,32 @@
+{
+  "name": "local-continuous-polish",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Select continuous reasoning for one task and end it from the conversation.",
+  "engines": { "dsh": "^0.3.0-rc.2" },
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["lib", "client.js", "cordis.patch.yml", "locale", "icon.svg", "README.md"],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-conversation", "@deepseek-ai/dsh-client-ui-model-selection"]
+    }
+  },
+  "dshGo": {
+    "v": 1,
+    "title": { "zh": "持续打磨", "en": "Continuous polish" },
+    "icon": "repeat",
+    "contributes": {
+      "composer.strip": [{ "id": "polish-status", "icon": "repeat" }],
+      "panels": [{ "id": "polish-controls", "title": { "zh": "持续打磨", "en": "Polish controls" }, "icon": "repeat", "placement": ["session.tab", "chat.panel"], "presentation": "sheet" }]
+    }
+  }
+}
